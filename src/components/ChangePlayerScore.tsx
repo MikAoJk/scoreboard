@@ -3,6 +3,7 @@ import PlayerScoreModal from "@/components/PlayerScoreModal";
 
 
 interface ChangePlayerScoreProps {
+    playerName: string;
     onAddChangePlayerScore: (action: number) => void;
     onSubstractChangePlayerScore: (action: number) => void;
 }
@@ -46,16 +47,16 @@ const ChangePlayerScore = (changePlayerScoreProp: ChangePlayerScoreProps) => {
 
             {isEditing && isAddButtomClicked &&
                 <PlayerScoreModal onSavePlayerScore={saveAddPlayerScoreHandler} onCancel={stopEditingHandler}
-                                  arithmeticSign={ArithmeticSign.Add}/>}
+                                  arithmeticSign={ArithmeticSign.Add} playerName={changePlayerScoreProp.playerName}/>}
             {isEditing && !isAddButtomClicked &&
                 <PlayerScoreModal onSavePlayerScore={saveSubstractPlayerScoreHandler} onCancel={stopEditingHandler}
-                                  arithmeticSign={ArithmeticSign.Substract}/>}
+                                  arithmeticSign={ArithmeticSign.Subtract} playerName={changePlayerScoreProp.playerName}/>}
         </div>
     )
 }
 
 export enum ArithmeticSign {
-    Substract = "Substract",
+    Subtract = "Subtract",
     Add = "Add"
 }
 

@@ -29,5 +29,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Use **+** or **-** on a player's row to open a score dialog that shows their name.
+
 ## Deployed to GitHub pages
 The application is live at: https://mikaojk.github.io/scoreboard
